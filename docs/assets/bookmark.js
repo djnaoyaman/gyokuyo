@@ -62,3 +62,5 @@
   window.addEventListener('pagehide',savePosition);
   savePosition();
 })();
+
+;(()=>{const s=document.currentScript;if(!s)return;const j=document.createElement('script');j.src=new URL('importance.js',s.src).href;j.defer=true;document.head.append(j)})();
