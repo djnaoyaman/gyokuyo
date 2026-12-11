@@ -4,13 +4,18 @@ on:
     workflows: ["pages build and deployment"]
     types: [completed]
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['docs/**', '.github/workflows/verify-live.yml']
+  schedule:
+    - cron: '17 * * * *'
 permissions:
   contents: read
 jobs:
   verify:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Verify deployed pages and assets
         env:
@@ -31,7 +36,7 @@ jobs:
           assert expected, 'Empty source index'
           latest = max(expected, key=int)
           expected_ratings = json.loads(get(raw+'assets/importance.json'))['ratings']
-          for attempt in range(6):
+          for attempt in range(12):
               try:
                   index = get(base+'?verify='+os.environ['REVISION'])
                   actual = ids(index)
@@ -53,6 +58,6 @@ jobs:
                   break
               except Exception as e:
                   print(f'Attempt {attempt+1}: {e}',flush=True)
-                  if attempt == 5: raise
-                  time.sleep(20)
+                  if attempt == 11: raise
+                  time.sleep(25)
           PY
