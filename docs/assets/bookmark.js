@@ -63,4 +63,13 @@
   savePosition();
 })();
 
-;(()=>{const s=document.currentScript;if(!s)return;const j=document.createElement('script');j.src=new URL('importance.js',s.src).href;j.defer=true;document.head.append(j)})();
+;(() => {
+  const script=document.currentScript;
+  if(!script)return;
+  const src=new URL('importance.js',script.src).href;
+  if(Array.from(document.scripts).some(tag=>tag.src===src))return;
+  const ratings=document.createElement('script');
+  ratings.src=src;
+  ratings.defer=true;
+  document.head.append(ratings);
+})();
