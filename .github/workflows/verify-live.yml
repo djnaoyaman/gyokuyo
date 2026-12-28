@@ -43,7 +43,7 @@ jobs:
                   assert expected <= actual, 'Published index missing expected episodes'
                   page = get(base+'episodes/'+latest+'.html')
                   assert '第'+latest+'話' in page and 'id="translation"' in page
-                  assert 'noindex' in page and '未校了' in page
+                  assert 'content="index,follow"' in index and 'content="index,follow"' in page and '未校了' in page
                   for asset in ['reading.css','bookmark.js','importance.js']:
                       data = get(base+'assets/'+asset)
                       assert data.strip() and '<!doctype html' not in data.lower(), asset
