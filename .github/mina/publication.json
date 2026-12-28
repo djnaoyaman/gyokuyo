@@ -1,0 +1,74 @@
+{
+  "version": "2.3.0",
+  "site_url": "https://djnaoyaman.github.io/gyokuyo/",
+  "public_root": "docs",
+  "source_mode": "generated",
+  "authority": "Only the reviewed public handoff in docs/ is source for this Pages repository. Apply the existing public normalization step from normalize-public-indexing.yml twice in separate disposable trees. Never fetch, rebuild, publish or normalize any private working files. No indexing or analytics changes are authorized by this check.",
+  "source": [
+    ".github/workflows/normalize-public-indexing.yml",
+    ".github/mina/normalize.py"
+  ],
+  "analytics_mode": "excluded",
+  "build_commands": [
+    [
+      "python3",
+      ".github/mina/normalize.py"
+    ]
+  ],
+  "exclude": [],
+  "samples": [
+    "episodes/001.html",
+    "episodes/100.html",
+    "episodes/3500.html",
+    "episodes/7193.html"
+  ],
+  "required_files": [
+    "index.html",
+    "episodes/001.html",
+    "episodes/100.html",
+    "episodes/3500.html",
+    "episodes/7193.html",
+    "assets/reading.css",
+    "assets/bookmark.js",
+    "assets/importance.js",
+    "assets/importance.json",
+    "robots.txt",
+    "assets/001.webp",
+    "assets/002.webp",
+    "assets/003.webp",
+    "assets/004.webp",
+    "assets/005.webp",
+    "assets/006.webp",
+    "assets/007.webp",
+    "assets/008.webp",
+    "assets/009.webp",
+    "assets/010.webp"
+  ],
+  "required_repo_files": [
+    "docs/.nojekyll",
+    ".github/workflows/normalize-public-indexing.yml",
+    ".github/workflows/verify-live.yml",
+    ".github/mina/normalize.py"
+  ],
+  "live_samples": [
+    "episodes/001.html",
+    "episodes/100.html",
+    "episodes/3500.html",
+    "episodes/7193.html",
+    "assets/reading.css",
+    "assets/bookmark.js",
+    "assets/importance.js",
+    "assets/importance.json",
+    "robots.txt",
+    "assets/001.webp",
+    "assets/002.webp",
+    "assets/003.webp",
+    "assets/004.webp",
+    "assets/005.webp",
+    "assets/006.webp",
+    "assets/007.webp",
+    "assets/008.webp",
+    "assets/009.webp",
+    "assets/010.webp"
+  ]
+}
