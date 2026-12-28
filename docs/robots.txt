@@ -1,2 +1,3 @@
+# Public edition: crawling is permitted; private editorial previews are not published here.
 User-agent: *
 Allow: /
