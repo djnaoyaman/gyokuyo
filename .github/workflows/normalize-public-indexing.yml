@@ -1,0 +1,48 @@
+name: Normalize public indexing
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', '.github/workflows/normalize-public-indexing.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gyokuyo-public-indexing
+  cancel-in-progress: false
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply indexing policy to public HTML only
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          pages = sorted(Path('docs').rglob('*.html'))
+          assert pages
+          old = b'<meta name="robots" content="noindex,nofollow,noarchive">'
+          new = b'<meta name="robots" content="index,follow">'
+          changed = 0
+          for p in pages:
+              data = p.read_bytes()
+              updated = data.replace(old,new)
+              if p == Path('docs/index.html'):
+                  updated = updated.replace('制作・校正用のプレビュー｜未公開'.encode(), '暫定公開・校正中｜未校了'.encode())
+              assert new in updated, str(p)
+              assert not re.search(rb'<meta[^>]+name=["\']robots["\'][^>]+noindex',updated,re.I), str(p)
+              if updated != data:
+                  p.write_bytes(updated)
+                  changed += 1
+          print(f'Checked {len(pages)} public HTML pages; changed {changed}')
+          PY
+      - name: Save policy-only changes
+        run: |
+          git add docs
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Apply public index,follow policy to generated HTML'
+          git push origin HEAD:main
