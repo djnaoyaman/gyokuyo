@@ -20,6 +20,22 @@ def serve(route):
         return route.fulfill(status=204,body='')
     route.fulfill(path=file)
 def controls(page):
+    assert page.locator('#gy-query').is_visible() and page.locator('#gy-year').is_visible()
+    assert not page.locator('#gy-results').is_visible()
+    catalog=page.locator('#gy-full-index ol li a')
+    q=page.locator('#gy-query')
+    q.fill('第1話')
+    page.locator('.gy-search button').click()
+    assert page.locator('.gy-result-list a').count()==1
+    assert page.locator('.gy-result-list a[href="episodes/001.html"]').count()==1
+    # Compare year-filter totals with the actual current catalogue, not fixed historical counts.
+    selected_year=page.locator('#gy-year option').nth(2).get_attribute('value')
+    expected_year=catalog.locator('.slot').evaluate_all('(slots,year)=>slots.filter(s=>s.textContent.endsWith("（"+year+"年、旧暦）")).length',selected_year)
+    page.locator('#gy-year').select_option(selected_year)
+    assert page.locator('#gy-count').inner_text()==f'該当 {expected_year:,}話'
+    page.locator('.gy-result-head button').click()
+    assert not page.locator('#gy-results').is_visible()
+    page.locator('#gy-full-index summary').click()
     sel='.gy-rating-controls button'
     page.locator(sel).first.wait_for(timeout=30000)
     rows='.contents ol li:not([hidden]) a[href*="/episodes/"]'
